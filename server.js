@@ -12,8 +12,13 @@ const {
 
 const app = express();
 const server = http.createServer(app);
-const io = socketio(server);
 
+const io = socketio(server, {
+  cors: {
+    origin: "http://localhost:5173",
+    methods: ["GET", "POST"],
+  },
+});
 //set static folder
 app.use(express.static(path.join(__dirname, "public")));
 const botName = "ChatCord Bot";
@@ -71,5 +76,5 @@ io.on("connection", (socket) => {
   });
 });
 
-const PORT = 3000;
+const PORT = process.env.PORT || 3000;
 server.listen(PORT, () => console.log(`Server running on port ${PORT}`));

@@ -3,8 +3,13 @@ const users = [];
 // Join user to chat
 function userJoin(id, username, room) {
   const user = { id, username, room };
+  const existingUserIndex = users.findIndex((user) => user.id === id);
 
-  users.push(user);
+  if (existingUserIndex !== -1) {
+    users[existingUserIndex] = user;
+  } else {
+    users.push(user);
+  }
 
   return user;
 }
