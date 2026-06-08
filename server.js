@@ -15,7 +15,7 @@ const server = http.createServer(app);
 
 const io = socketio(server, {
   cors: {
-    origin: "https://chat-application-roan-ten.vercel.app/",
+    origin: "https://chat-application-roan-ten.vercel.app",
     methods: ["GET", "POST"],
   },
 });
